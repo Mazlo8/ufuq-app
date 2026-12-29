@@ -73,7 +73,9 @@ extension View {
     }
 }
 
+#if !SHOTS
 @main
+#endif
 struct UfuqWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "UfuqWidget", provider: Provider()) { UfuqView(entry: $0) }

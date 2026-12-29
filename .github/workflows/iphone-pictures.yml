@@ -1,0 +1,34 @@
+# Runs the app on a simulated iPhone and saves pictures. Nothing is published. Starts only by hand.
+name: iphone pictures
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  pictures:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npx cap sync ios
+      - name: Start a simulated iPhone
+        run: |
+          ID=$(xcrun simctl list devices available -j | node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devices;const p=Object.entries(d).filter(([k])=>k.includes("iOS")).flatMap(([,v])=>v).filter(x=>/^iPhone/.test(x.name));console.log(p.at(-1).udid)')
+          echo "SIM=$ID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$ID" && xcrun simctl bootstatus "$ID"
+      - name: Build
+        run: xcodebuild build-for-testing -project ios/App/App.xcodeproj -scheme App -destination "id=$SIM" -derivedDataPath build CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO
+      - name: Choose a city with a prayer in a few minutes
+        run: node test/pick.mjs
+      - name: Run the app and wait for the notification
+        run: |
+          xcrun simctl location "$SIM" set "$LOCATION"
+          xcodebuild test-without-building -project ios/App/App.xcodeproj -scheme App -destination "id=$SIM" -derivedDataPath build -parallel-testing-enabled NO -resultBundlePath result.xcresult
+      - name: Collect the pictures
+        if: always()
+        run: xcrun xcresulttool export attachments --path result.xcresult --output-path pictures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ufuq-pictures, path: pictures, retention-days: 7 }

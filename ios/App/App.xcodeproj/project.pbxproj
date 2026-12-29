@@ -20,6 +20,8 @@
 		AF0000000000000000000001 /* UfuqWidgetPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000002 /* UfuqWidgetPlugin.swift */; };
 		AF0000000000000000000003 /* UfuqWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000004 /* UfuqWidget.swift */; };
 		AF0000000000000000000005 /* UfuqWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000006 /* UfuqWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AF0000000000000000000020 /* Shots.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000021 /* Shots.swift */; };
+		AF0000000000000000000022 /* UfuqWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000004 /* UfuqWidget.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -29,6 +31,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = AF0000000000000000000008;
 			remoteInfo = UfuqWidget;
+		};
+		AF0000000000000000000023 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 504EC3031FED79650016851F;
+			remoteInfo = App;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -64,6 +73,8 @@
 		AF000000000000000000000A /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		AF000000000000000000000B /* Widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widget.entitlements; sourceTree = "<group>"; };
 		AF000000000000000000000C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AF0000000000000000000021 /* Shots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shots.swift; sourceTree = "<group>"; };
+		AF0000000000000000000024 /* Shots.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Shots.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -82,6 +93,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AF0000000000000000000025 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -90,6 +108,7 @@
 			children = (
 				504EC3061FED79650016851F /* App */,
 				AF000000000000000000000E /* Widget */,
+				AF0000000000000000000026 /* Shots */,
 				504EC3051FED79650016851F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -99,6 +118,7 @@
 			children = (
 				504EC3041FED79650016851F /* App.app */,
 				AF0000000000000000000006 /* UfuqWidget.appex */,
+				AF0000000000000000000024 /* Shots.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -130,6 +150,14 @@
 				AF000000000000000000000B /* Widget.entitlements */,
 			);
 			path = Widget;
+			sourceTree = "<group>";
+		};
+		AF0000000000000000000026 /* Shots */ = {
+			isa = PBXGroup;
+			children = (
+				AF0000000000000000000021 /* Shots.swift */,
+			);
+			path = Shots;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -173,6 +201,23 @@
 			productReference = AF0000000000000000000006 /* UfuqWidget.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		AF0000000000000000000027 /* Shots */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AF0000000000000000000028 /* Build configuration list for PBXNativeTarget "Shots" */;
+			buildPhases = (
+				AF0000000000000000000029 /* Sources */,
+				AF0000000000000000000025 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AF000000000000000000002A /* PBXTargetDependency */,
+			);
+			name = Shots;
+			productName = Shots;
+			productReference = AF0000000000000000000024 /* Shots.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -208,6 +253,7 @@
 			targets = (
 				504EC3031FED79650016851F /* App */,
 				AF0000000000000000000008 /* UfuqWidget */,
+				AF0000000000000000000027 /* Shots */,
 			);
 		};
 /* End PBXProject section */
@@ -248,6 +294,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AF0000000000000000000029 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AF0000000000000000000020 /* Shots.swift in Sources */,
+				AF0000000000000000000022 /* UfuqWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -255,6 +310,11 @@
 			isa = PBXTargetDependency;
 			target = AF0000000000000000000008 /* UfuqWidget */;
 			targetProxy = AF0000000000000000000007 /* PBXContainerItemProxy */;
+		};
+		AF000000000000000000002A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 504EC3031FED79650016851F /* App */;
+			targetProxy = AF0000000000000000000023 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -461,6 +521,36 @@
 			};
 			name = Release;
 		};
+		AF000000000000000000002B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.ufuq.azkar.shots;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = SHOTS;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = App;
+			};
+			name = Debug;
+		};
+		AF000000000000000000002C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.ufuq.azkar.shots;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = SHOTS;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = App;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -487,6 +577,15 @@
 			buildConfigurations = (
 				AF0000000000000000000012 /* Debug */,
 				AF0000000000000000000013 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AF0000000000000000000028 /* Build configuration list for PBXNativeTarget "Shots" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AF000000000000000000002B /* Debug */,
+				AF000000000000000000002C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
