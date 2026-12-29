@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">أُفُق</string>
+    <string name="title_activity_main">أُفُق</string>
+    <string name="package_name">app.ufuq.azkar</string>
+    <string name="custom_url_scheme">app.ufuq.azkar</string>
+    <string name="widget_description">أذكار ومواقيت الصلاة</string>
+    <string name="widget_until">باقٍ على %1$s</string>
+    <string name="widget_at">الساعة %1$s</string>
+    <string name="widget_empty">اختر مدينتك لعرض مواقيت الصلاة</string>
+</resources>
