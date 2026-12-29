@@ -1,3 +1,4 @@
+import CoreText
 import SwiftUI
 import WidgetKit
 import XCTest
@@ -27,6 +28,10 @@ final class Shots: XCTestCase {
         sleep(4)
         snap("3-app")
         XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", prayer)).firstMatch.exists)
+        // the first line must start below the clock and battery
+        let top = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "معاينة خاصة")).firstMatch
+        XCTAssertTrue(top.exists)
+        XCTAssertGreaterThan(top.frame.minY, 44)
         let after = app.buttons["بعد الصلاة"]
         if after.exists { after.tap(); sleep(1); snap("4-counter") }
         XCUIDevice.shared.press(.home)
@@ -37,6 +42,9 @@ final class Shots: XCTestCase {
 
     // The widget exactly as its code draws it (not placed on a home screen)
     @MainActor func testWidgetPicture() throws {
+        let font = try XCTUnwrap(Bundle(for: Shots.self).url(forResource: "NotoKufiArabic", withExtension: "ttf"))
+        CTFontManagerRegisterFontsForURL(font as CFURL, .process, nil)
+        XCTAssertNotNil(UIFont(name: "NotoKufiArabic-Regular", size: 15))
         let p = Prayer(name: "الفجر", at: Date().addingTimeInterval(4 * 3600 + 720).timeIntervalSince1970 * 1000, clock: "٦:١٠ ص")
         for (name, entry) in [("6-widget", Entry(date: Date(), next: p)), ("7-widget-no-city", Entry(date: Date(), next: nil))] {
             let r = ImageRenderer(content: UfuqView(entry: entry).padding().frame(width: 170, height: 170).background(sky).clipShape(RoundedRectangle(cornerRadius: 24)))

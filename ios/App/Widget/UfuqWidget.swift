@@ -30,9 +30,13 @@ struct Provider: TimelineProvider {
     }
 }
 
+// the app's own font: Apple's puts the tanween of "باقٍ" in the wrong place
+func kufi(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font { .custom("NotoKufiArabic-Regular", size: size).weight(weight) }
+
 struct UfuqView: View {
     @Environment(\.widgetFamily) var family
     let entry: Entry
+    var small: Bool { family == .accessoryRectangular } // lock screen
 
     var body: some View {
         Group {
@@ -41,15 +45,15 @@ struct UfuqView: View {
                 case .accessoryInline:
                     Text("\(p.name) \(p.clock)")
                 default:
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("باقٍ على \(p.name)").font(.subheadline.weight(.semibold))
-                        Text(p.date, style: .timer).font(.system(size: family == .accessoryRectangular ? 20 : 34, weight: .light)).monospacedDigit().minimumScaleFactor(0.5).lineLimit(1)
-                        Text("الساعة \(p.clock)").font(.footnote).opacity(0.85)
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text("باقٍ على \(p.name)").font(kufi(small ? 12 : 15, .semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                        Text(p.date, style: .timer).font(small ? .system(size: 20, weight: .light) : kufi(32, .light)).monospacedDigit().minimumScaleFactor(0.5).lineLimit(1)
+                        Text("الساعة \(p.clock)").font(small ? .footnote : kufi(13)).lineLimit(1).minimumScaleFactor(0.7).opacity(0.85)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                 }
             } else {
-                Text("اختر مدينتك لعرض مواقيت الصلاة").font(.footnote)
+                Text("اختر مدينتك لعرض مواقيت الصلاة").font(kufi(small ? 12 : 13)).minimumScaleFactor(0.7)
             }
         }
         .foregroundColor(.white)

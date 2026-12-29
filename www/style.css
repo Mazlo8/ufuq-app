@@ -14,6 +14,9 @@
 *{box-sizing:border-box;margin:0}
 html{background:var(--land)}
 body{font:400 16px/1.7 Kufi,Tahoma,sans-serif;color:var(--ink);background:radial-gradient(ellipse max(60vw,300px) 135px at var(--sx,35%) var(--hz,440px),var(--glow),color-mix(in srgb,var(--glow) 62%,transparent) 32%,color-mix(in srgb,var(--glow) 18%,transparent) 68%,transparent) no-repeat,linear-gradient(in oklab,var(--c1),var(--c2) calc(var(--hz,440px)*.52),var(--c3) var(--hz,440px),var(--land) calc(var(--hz,440px) + 30rem)) var(--land) no-repeat;min-height:100vh}
+/* room for the clock and battery in the app; blurs what scrolls behind them */
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);z-index:1;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 button:disabled{cursor:default}
